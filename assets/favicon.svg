@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kinetic Energy Explorer icon">
+  <rect width="64" height="64" rx="14" fill="#10262c"/>
+  <circle cx="22" cy="21" r="7" fill="#4ddad1"/>
+  <circle cx="43" cy="39" r="8" fill="#e85d3f"/>
+  <circle cx="24" cy="46" r="5" fill="#e5a900"/>
+  <path d="M27 24 38 35M28 44l9-4M27 21h18" fill="none" stroke="#f4fbfa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M12 52 52 12" fill="none" stroke="#f4fbfa" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+</svg>

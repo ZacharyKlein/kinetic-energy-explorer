@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Kinetic Energy Explorer social preview">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f4f8f7"/>
+      <stop offset=".58" stop-color="#fbfbf7"/>
+      <stop offset="1" stop-color="#dfeeea"/>
+    </linearGradient>
+    <linearGradient id="tank" x1="0" x2="1">
+      <stop offset="0" stop-color="#16343b"/>
+      <stop offset="1" stop-color="#10262c"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#17212b" flood-opacity=".16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="104" cy="74" r="270" fill="#007c89" opacity=".12"/>
+  <circle cx="1098" cy="574" r="240" fill="#e85d3f" opacity=".10"/>
+
+  <g transform="translate(72 70)">
+    <text x="0" y="0" fill="#005a63" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">KINETIC MOLECULAR THEORY</text>
+    <text x="0" y="88" fill="#17212b" font-family="Inter, Arial, sans-serif" font-size="74" font-weight="900">Kinetic Energy</text>
+    <text x="0" y="166" fill="#17212b" font-family="Inter, Arial, sans-serif" font-size="74" font-weight="900">Explorer</text>
+    <text x="0" y="222" fill="#5a6a77" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600">Animated gas particles, equation steps,</text>
+    <text x="0" y="262" fill="#5a6a77" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600">and kinetic energy checks.</text>
+
+    <g transform="translate(0 336)">
+      <rect x="0" y="0" width="158" height="58" rx="29" fill="#10262c"/>
+      <text x="32" y="38" fill="#ecfffb" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">T = 300 K</text>
+      <rect x="176" y="0" width="162" height="58" rx="29" fill="#ffffff" stroke="#dfe5e6"/>
+      <text x="205" y="38" fill="#17212b" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">KE = 3/2 kT</text>
+      <rect x="356" y="0" width="152" height="58" rx="29" fill="#ffffff" stroke="#dfe5e6"/>
+      <text x="386" y="38" fill="#17212b" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">v^2 matters</text>
+    </g>
+  </g>
+
+  <g transform="translate(668 104)" filter="url(#softShadow)">
+    <rect width="448" height="354" rx="8" fill="#ffffff" stroke="#dfe5e6"/>
+    <rect x="28" y="36" width="392" height="242" rx="8" fill="url(#tank)"/>
+    <rect x="72" y="82" width="300" height="152" fill="#244148" stroke="#ecfffb" stroke-width="5"/>
+    <rect x="372" y="72" width="10" height="172" fill="#ecfffb"/>
+
+    <g fill="#4ddad1">
+      <circle cx="104" cy="116" r="10"/>
+      <circle cx="164" cy="146" r="8"/>
+      <circle cx="230" cy="104" r="9"/>
+      <circle cx="310" cy="160" r="11"/>
+      <circle cx="132" cy="210" r="9"/>
+      <circle cx="266" cy="218" r="7"/>
+    </g>
+    <g fill="#e85d3f">
+      <circle cx="188" cy="206" r="11"/>
+      <circle cx="296" cy="114" r="8"/>
+    </g>
+    <g stroke="#ecfffb" stroke-width="2" opacity=".72" stroke-linecap="round">
+      <path d="M104 116l-28 18"/>
+      <path d="M164 146l22-25"/>
+      <path d="M230 104l33 21"/>
+      <path d="M310 160l-30 26"/>
+      <path d="M132 210l25 14"/>
+      <path d="M188 206l-30-20"/>
+    </g>
+
+    <g transform="translate(28 296)">
+      <rect width="120" height="38" rx="7" fill="#f4fbfa" stroke="#dfe5e6"/>
+      <text x="16" y="25" fill="#005a63" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800">P = nRT/V</text>
+      <rect x="138" width="132" height="38" rx="7" fill="#fff8f5" stroke="#f0c8bd"/>
+      <text x="166" y="25" fill="#9d351f" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800">KE tracks T</text>
+      <rect x="288" width="104" height="38" rx="7" fill="#fbfdfb" stroke="#dfe5e6"/>
+      <text x="307" y="25" fill="#17212b" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800">RMS speed</text>
+    </g>
+  </g>
+</svg>
