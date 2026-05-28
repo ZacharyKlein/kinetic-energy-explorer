@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kinetic Energy Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Kinetic molecular theory</p>
+        <h1>Kinetic Energy Explorer</h1>
+        <p class="lede">
+          Change gas conditions, watch molecular motion respond, and see each
+          equation solved one step at a time.
+        </p>
+      </div>
+      <nav aria-label="Explorer sections">
+        <a href="#simulation">Simulation</a>
+        <a href="#solver">Math solver</a>
+        <a href="#concepts">Concept checks</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="simulation" class="workspace">
+        <div class="visual-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Live model</p>
+              <h2>Molecules in a container</h2>
+            </div>
+            <div class="readout" aria-live="polite">
+              <span>Pressure</span>
+              <strong id="pressureReadout">0.00 atm</strong>
+            </div>
+          </div>
+
+          <div class="canvas-shell">
+            <canvas id="gasCanvas" width="960" height="560"></canvas>
+            <div class="canvas-overlay">
+              <span id="tempBadge">T = 300 K</span>
+              <span id="volumeBadge">V = 10.0 L</span>
+              <span id="molesBadge">n = 1.00 mol</span>
+            </div>
+          </div>
+
+          <div class="mini-dashboard" aria-label="Calculated gas properties">
+            <div>
+              <span>Average KE per molecule</span>
+              <strong id="keMolecule">0 J</strong>
+            </div>
+            <div>
+              <span>Average KE per mole</span>
+              <strong id="keMole">0 kJ/mol</strong>
+            </div>
+            <div>
+              <span>RMS speed</span>
+              <strong id="rmsSpeed">0 m/s</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="control-panel" aria-label="Gas condition controls">
+          <div class="control-header">
+            <p class="section-kicker">Inputs</p>
+            <h2>Set the gas state</h2>
+          </div>
+
+          <label class="field">
+            <span>Temperature, T (K)</span>
+            <input id="temperature" type="number" min="1" max="1200" step="1" value="300" />
+            <input id="temperatureRange" type="range" min="80" max="900" step="1" value="300" />
+          </label>
+
+          <label class="field">
+            <span>Volume, V (L)</span>
+            <input id="volume" type="number" min="0.1" max="100" step="0.1" value="10" />
+            <input id="volumeRange" type="range" min="1" max="40" step="0.1" value="10" />
+          </label>
+
+          <label class="field">
+            <span>Amount, n (mol)</span>
+            <input id="moles" type="number" min="0.01" max="10" step="0.01" value="1" />
+            <input id="molesRange" type="range" min="0.1" max="4" step="0.01" value="1" />
+          </label>
+
+          <label class="field">
+            <span>Molar mass, M (g/mol)</span>
+            <select id="gasPreset" aria-label="Common gas molar mass presets">
+              <option value="4.003">Helium, He</option>
+              <option value="28.014" selected>Nitrogen, N2</option>
+              <option value="31.998">Oxygen, O2</option>
+              <option value="39.948">Argon, Ar</option>
+              <option value="44.010">Carbon dioxide, CO2</option>
+              <option value="custom">Custom</option>
+            </select>
+            <input id="molarMass" type="number" min="0.1" max="300" step="0.001" value="28.014" />
+          </label>
+
+          <div class="formula-stack" aria-label="Equations represented by the controls">
+            <div><strong>P = nRT / V</strong><span>Ideal gas pressure</span></div>
+            <div><strong>KE_avg = 3/2 kB T</strong><span>Per molecule</span></div>
+            <div><strong>v_rms = sqrt(3RT / M)</strong><span>Molecular speed</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="equation-map" aria-label="Equation relationship map">
+        <div class="map-copy">
+          <p class="section-kicker">Equation map</p>
+          <h2>What changes average kinetic energy?</h2>
+          <p>
+            For an ideal gas, average molecular kinetic energy depends only on
+            Kelvin temperature. Pressure can change because volume or moles
+            changed, but kinetic energy only changes when temperature or speed
+            changes.
+          </p>
+        </div>
+        <div class="relationship-grid">
+          <div class="relationship-card hot">
+            <span>T</span>
+            <strong>Temperature</strong>
+            <p>Directly proportional to average molecular kinetic energy.</p>
+          </div>
+          <div class="relationship-card">
+            <span>V</span>
+            <strong>Volume</strong>
+            <p>Changes pressure, not average KE, when temperature is constant.</p>
+          </div>
+          <div class="relationship-card">
+            <span>P</span>
+            <strong>Pressure</strong>
+            <p>Can rise from lower volume or higher temperature.</p>
+          </div>
+          <div class="relationship-card hot">
+            <span>v<sub>rms</sub></span>
+            <strong>Speed</strong>
+            <p>KE changes with the square of molecular speed.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="solver" class="solver-section">
+        <div class="section-heading">
+          <p class="section-kicker">Math solver</p>
+          <h2>Replicate the work</h2>
+          <p>Pick a calculation, enter the known values, and follow the steps.</p>
+        </div>
+
+        <div class="solver-layout">
+          <form class="solver-controls" id="solverForm">
+            <label class="field">
+              <span>Problem type</span>
+              <select id="problemType">
+                <option value="keTemp">Average KE from temperature</option>
+                <option value="tempKe">Temperature from average KE</option>
+                <option value="speedTemp">RMS speed from temperature</option>
+                <option value="tempSpeed">Temperature from RMS speed</option>
+                <option value="speedFactor">KE change from speed factor</option>
+                <option value="tempFactor">KE change from temperature change</option>
+                <option value="pressure">Pressure from n, T, and V</option>
+              </select>
+            </label>
+
+            <div id="dynamicInputs" class="dynamic-inputs"></div>
+          </form>
+
+          <div class="solution-panel" aria-live="polite">
+            <div class="solution-topline">
+              <p class="section-kicker">Solution</p>
+              <strong id="solverAnswer">Enter values to solve.</strong>
+            </div>
+            <ol id="solutionSteps" class="steps"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="concepts" class="concept-section">
+        <div class="section-heading">
+          <p class="section-kicker">Concept checks</p>
+          <h2>Screenshot-style reasoning</h2>
+          <p>
+            Use the preset prompts or build your own before checking the logic.
+          </p>
+        </div>
+
+        <div class="concept-grid">
+          <article class="prompt-card" data-scenario="volume">
+            <div class="prompt-title">
+              <span>A</span>
+              <h3>Pressure increases by reducing volume at constant T</h3>
+            </div>
+            <p id="scenarioVolume"></p>
+          </article>
+
+          <article class="prompt-card" data-scenario="temperature">
+            <div class="prompt-title">
+              <span>B</span>
+              <h3>Pressure increases by increasing temperature at constant V</h3>
+            </div>
+            <p id="scenarioTemperature"></p>
+          </article>
+
+          <article class="prompt-card" data-scenario="velocity">
+            <div class="prompt-title">
+              <span>C</span>
+              <h3>Average molecular velocity increases by a factor of 2</h3>
+            </div>
+            <p id="scenarioVelocity"></p>
+          </article>
+        </div>
+
+        <div class="custom-checker">
+          <div>
+            <p class="section-kicker">Build a comparison</p>
+            <h3>Initial and final conditions</h3>
+          </div>
+          <div class="comparison-controls">
+            <label>
+              <span>Initial T (K)</span>
+              <input id="initialTemp" type="number" min="1" step="1" value="300" />
+            </label>
+            <label>
+              <span>Final T (K)</span>
+              <input id="finalTemp" type="number" min="1" step="1" value="600" />
+            </label>
+            <label>
+              <span>Speed factor</span>
+              <input id="speedFactorInput" type="number" min="0.01" step="0.01" value="2" />
+            </label>
+          </div>
+          <div class="comparison-output">
+            <div>
+              <span>KE from temperature</span>
+              <strong id="tempRatio">2.00x</strong>
+            </div>
+            <div>
+              <span>KE from speed</span>
+              <strong id="speedRatio">4.00x</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Constants used: R = 8.314 J/(mol K), kB = 1.380649e-23 J/K,
+        1 atm = 101.325 kPa.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
